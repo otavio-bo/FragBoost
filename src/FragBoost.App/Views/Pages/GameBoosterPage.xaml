@@ -1,0 +1,143 @@
+<Page x:Class="FragBoost.App.Views.Pages.GameBoosterPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:vm="clr-namespace:FragBoost.App.ViewModels"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance Type=vm:GameBoosterViewModel}"
+      Title="Game Booster">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,24">
+            <TextBlock Text="Game Booster" Style="{StaticResource PageTitle}" />
+
+            <!-- Estado -->
+            <ui:Card Margin="0,0,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="Rocket24" FontSize="28" Margin="0,0,16,0"
+                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding StatusText}" FontSize="15" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <ItemsControl ItemsSource="{Binding LastMessages}" Margin="0,4,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding StringFormat='• {0}'}" FontSize="12" Style="{StaticResource BodyText}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:Button Content="Ativar agora" Margin="0,0,8,0" Command="{Binding ActivateNowCommand}"
+                                   Visibility="{Binding IsActive, Converter={StaticResource InverseBoolToVisibility}}" />
+                        <ui:Button Content="Desfazer agora" Command="{Binding DeactivateNowCommand}"
+                                   Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                </Grid>
+            </ui:Card>
+
+            <ui:InfoBar Title="Aviso" Message="{Binding Message}" Severity="Warning" IsClosable="True" Margin="0,0,0,8"
+                        IsOpen="{Binding Message, Converter={StaticResource NotEmptyToBool}, Mode=OneWay}" />
+
+            <ui:CardControl Margin="0,0,0,4">
+                <ui:CardControl.Icon><ui:SymbolIcon Symbol="Flash24" /></ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Ativar sozinho quando o CS2 abrir" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Tudo é desfeito quando o jogo fecha. Funciona enquanto o FragBoost estiver aberto."
+                                   FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding AutoEnabled}" AutomationProperties.Name="Ativar sozinho quando o CS2 abrir" />
+            </ui:CardControl>
+
+            <ui:CardControl Margin="0,0,0,4">
+                <ui:CardControl.Icon><ui:SymbolIcon Symbol="Battery1024" /></ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Plano de energia de jogo" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Usado enquanto o CS2 está aberto; o plano anterior volta quando o jogo fecha."
+                                   FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ComboBox ItemsSource="{Binding PowerPlans}" SelectedItem="{Binding SelectedPlan}" DisplayMemberPath="Name" MinWidth="240" />
+            </ui:CardControl>
+
+            <ui:CardControl Margin="0,0,0,4">
+                <ui:CardControl.Icon><ui:SymbolIcon Symbol="Gauge24" /></ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Prioridade do CS2 acima do normal (opcional)" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Igual a mudar no Gerenciador de Tarefas. Não mexe em nada dentro do jogo."
+                                   FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding RaisePriority}" AutomationProperties.Name="Prioridade do CS2 acima do normal" />
+            </ui:CardControl>
+
+            <ui:CardControl Margin="0,0,0,4">
+                <ui:CardControl.Icon><ui:SymbolIcon Symbol="DocumentSearch24" /></ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Pausar a indexação do Windows (opcional)" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Para o serviço Windows Search durante o jogo e liga de novo quando ele fecha. Ajuda em PCs com HD; a busca do Windows continua funcionando."
+                                   TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding PauseIndexing}" AutomationProperties.Name="Pausar a indexação do Windows" />
+            </ui:CardControl>
+
+            <ui:CardControl Margin="0,0,0,4">
+                <ui:CardControl.Icon><ui:SymbolIcon Symbol="Memory16" /></ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Liberar a memória em espera (opcional, situacional)" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="A cada 5 s com o jogo aberto: se a memória em espera passar de 1 GB e a livre ficar abaixo de 1 GB, o Windows esquece esse cache (como o ISLC). Só ajuda em PCs com pouca memória que têm travadas; nada é fechado."
+                                   TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding PurgeStandbyList}" AutomationProperties.Name="Liberar a memória em espera" />
+            </ui:CardControl>
+
+            <!-- Apps para fechar -->
+            <TextBlock Text="Apps para fechar durante o jogo" Style="{StaticResource SectionTitle}" />
+            <TextBlock Style="{StaticResource BodyText}" Margin="0,0,0,8"
+                       Text="Fechados quando o CS2 abre (à força se não fecharem em 5 s: salve seu trabalho neles) e reabertos quando o jogo fecha. Programas do Windows, de segurança, a Steam e anti-cheats nunca são fechados." />
+            <ui:Card Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="Nenhum app na lista." Style="{StaticResource BodyText}"
+                               Visibility="{Binding AppsToClose.Count, Converter={StaticResource ZeroToVisibility}}" />
+                    <ItemsControl ItemsSource="{Binding AppsToClose}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="{Binding}" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                    <ui:Button Content="Remover" HorizontalAlignment="Right"
+                                               Command="{Binding DataContext.RemoveAppCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                               CommandParameter="{Binding}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <WrapPanel Margin="0,12,0,0">
+                        <ComboBox ItemsSource="{Binding RunningApps}" SelectedItem="{Binding SelectedRunningApp}" MinWidth="220" Margin="0,0,8,4"
+                                  AutomationProperties.Name="Apps abertos agora" />
+                        <ui:Button Content="Atualizar lista" Margin="0,0,8,4" Command="{Binding RefreshRunningAppsCommand}" />
+                        <ui:TextBox Text="{Binding NewAppName, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="ou digite o nome (ex.: Spotify)"
+                                    MinWidth="220" Margin="0,0,8,4" AutomationProperties.Name="Nome do app" />
+                        <ui:Button Content="Adicionar" Appearance="Primary" Margin="0,0,8,4" Command="{Binding AddAppCommand}" />
+                        <ui:Button Content="Sugestão: OneDrive" Margin="0,0,0,4" Command="{Binding AddOneDriveCommand}"
+                                   ToolTip="O OneDrive sincroniza arquivos em segundo plano e pode causar travadas." />
+                    </WrapPanel>
+                </StackPanel>
+            </ui:Card>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

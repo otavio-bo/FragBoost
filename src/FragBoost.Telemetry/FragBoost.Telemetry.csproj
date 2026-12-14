@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\FragBoost.Core\FragBoost.Core.csproj" />
+    <ProjectReference Include="..\FragBoost.Windows\FragBoost.Windows.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Versão sem o driver WinRing0: não instala driver nenhum. Temperatura da CPU só aparece se o PawnIO já estiver instalado. -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Binário oficial do PresentMon (github.com/GameTechDev/PresentMon, v2.6.1). O hash é conferido antes de cada uso. -->
+    <None Include="..\..\tools\presentmon\PresentMon-2.6.1-x64.exe" Link="tools\presentmon\PresentMon-2.6.1-x64.exe" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FragBoost.Tests" />
+  </ItemGroup>
+  <PropertyGroup>
+    <RootNamespace>FragBoost.Telemetry</RootNamespace>
+  </PropertyGroup>
+</Project>

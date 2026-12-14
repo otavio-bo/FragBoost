@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FragBoost.App/FragBoost.App.csproj" />
+    <Project Path="src/FragBoost.Core/FragBoost.Core.csproj" />
+    <Project Path="src/FragBoost.Cs2/FragBoost.Cs2.csproj" />
+    <Project Path="src/FragBoost.Telemetry/FragBoost.Telemetry.csproj" />
+    <Project Path="src/FragBoost.Windows/FragBoost.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FragBoost.Tests/FragBoost.Tests.csproj" />
+  </Folder>
+</Solution>

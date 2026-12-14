@@ -1,0 +1,92 @@
+<Page x:Class="FragBoost.App.Views.Pages.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:vm="clr-namespace:FragBoost.App.ViewModels"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance Type=vm:DashboardViewModel}"
+      Title="Painel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,24">
+            <TextBlock Text="Painel"
+                       FontSize="28"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                       Margin="0,0,0,16" />
+
+            <!-- Indicadores principais (FPS e gargalo chegam na Fase 4) -->
+            <UniformGrid Columns="4" Margin="0,0,0,16">
+                <ui:Card Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Nota do PC" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{Binding Score}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        <TextBlock Text="{Binding ScoreHint}" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    </StackPanel>
+                </ui:Card>
+                <ui:Card Margin="4,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="Gargalo atual" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{Binding Bottleneck}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Medido no Benchmark (Fase 4)" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    </StackPanel>
+                </ui:Card>
+                <ui:Card Margin="4,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="Último FPS médio" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{Binding LastFps}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                    </StackPanel>
+                </ui:Card>
+                <ui:Card Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Último 1% low" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{Binding LastLow1}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                    </StackPanel>
+                </ui:Card>
+            </UniformGrid>
+
+            <ui:Button Content="Otimizar"
+                       Appearance="Primary"
+                       FontSize="18"
+                       Padding="32,12"
+                       Margin="0,0,0,24"
+                       HorizontalAlignment="Left"
+                       Command="{Binding OptimizeCommand}"
+                       ToolTip="Analisa o PC e mostra o que pode ser corrigido. Nada é aplicado sem você confirmar.">
+                <ui:Button.Icon>
+                    <ui:SymbolIcon Symbol="Flash24" />
+                </ui:Button.Icon>
+            </ui:Button>
+
+            <!-- Estado da fundação -->
+            <TextBlock Text="Estado do app"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                       Margin="0,0,0,8" />
+
+            <ui:CardControl Margin="0,0,0,4" Header="{Binding AdminStatus}">
+                <ui:CardControl.Icon>
+                    <ui:SymbolIcon Symbol="ShieldCheckmark24" />
+                </ui:CardControl.Icon>
+            </ui:CardControl>
+            <ui:CardControl Margin="0,0,0,4" Header="{Binding TweakCountText}">
+                <ui:CardControl.Icon>
+                    <ui:SymbolIcon Symbol="Board24" />
+                </ui:CardControl.Icon>
+            </ui:CardControl>
+            <ui:CardControl Margin="0,0,0,4">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Dados locais (nada sai do PC)" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="{Binding DataDirectory}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="12" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:CardControl.Icon>
+                    <ui:SymbolIcon Symbol="History24" />
+                </ui:CardControl.Icon>
+            </ui:CardControl>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

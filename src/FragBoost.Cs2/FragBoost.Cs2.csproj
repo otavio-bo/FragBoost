@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\FragBoost.Core\FragBoost.Core.csproj" />
+    <ProjectReference Include="..\FragBoost.Windows\FragBoost.Windows.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+  </ItemGroup>
+  <PropertyGroup>
+    <RootNamespace>FragBoost.Cs2</RootNamespace>
+  </PropertyGroup>
+</Project>

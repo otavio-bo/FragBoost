@@ -1,0 +1,82 @@
+<Page x:Class="FragBoost.App.Views.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:vm="clr-namespace:FragBoost.App.ViewModels"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}"
+      Title="Configurações">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,24">
+            <TextBlock Text="Configurações" Style="{StaticResource PageTitle}" />
+
+            <ui:CardControl Margin="0,0,0,4">
+                <ui:CardControl.Icon><ui:SymbolIcon Symbol="ShieldCheckmark24" /></ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Modo Simular" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Mostra tudo o que seria alterado, sem aplicar nada." FontSize="12"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding SimulateMode}" AutomationProperties.Name="Modo Simular" />
+            </ui:CardControl>
+
+            <ui:CardControl Margin="0,0,0,4">
+                <ui:CardControl.Icon><ui:SymbolIcon Symbol="Warning24" /></ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Mostrar ajustes Experimentais" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Ajustes sem ganho comprovado ficam escondidos por padrão." FontSize="12"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding ShowExperimental}" AutomationProperties.Name="Mostrar ajustes Experimentais" />
+            </ui:CardControl>
+
+            <ui:CardControl Margin="0,0,0,4">
+                <ui:CardControl.Icon><ui:SymbolIcon Symbol="Power24" /></ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Iniciar com o Windows" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Abre o FragBoost minimizado na bandeja ao entrar no Windows, para o Game Booster ativar sozinho. Usa uma tarefa do Agendador de Tarefas."
+                                   TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{Binding AutoStartMessage}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                   Visibility="{Binding AutoStartMessage, Converter={StaticResource NotEmptyToVisibility}}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding StartWithWindows}" AutomationProperties.Name="Iniciar com o Windows" />
+            </ui:CardControl>
+
+            <ui:CardControl Margin="0,0,0,4">
+                <ui:CardControl.Icon><ui:SymbolIcon Symbol="ArrowSync24" /></ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Procurar atualizações (opcional)" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Desligado por padrão. Ligado, o app consulta as versões publicadas no GitHub do projeto no máximo uma vez por dia. Nenhum dado seu é enviado."
+                                   TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding CheckUpdates}" IsEnabled="{Binding UpdatesConfigured, Mode=OneTime}"
+                                 AutomationProperties.Name="Procurar atualizações" />
+            </ui:CardControl>
+            <Grid Margin="0,4,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="{Binding VersionText, Mode=OneTime}" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                    <TextBlock Text="{Binding UpdateStatus}" Style="{StaticResource BodyText}" FontSize="12" />
+                </StackPanel>
+                <ui:Button Grid.Column="1" Content="Procurar agora" Command="{Binding CheckNowCommand}" VerticalAlignment="Center" />
+            </Grid>
+
+            <TextBlock Style="{StaticResource BodyText}" Margin="0,16,0,0" FontSize="12"
+                       Text="A interface é só em português por enquanto. O atalho Ctrl+Shift+F9 grava um benchmark de qualquer lugar." />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

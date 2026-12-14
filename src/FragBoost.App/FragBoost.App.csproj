@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>FragBoost</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+    <PackageReference Include="WPF-UI.DependencyInjection" Version="4.3.0" />
+    <PackageReference Include="WPF-UI.Tray" Version="4.3.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FragBoost.Core\FragBoost.Core.csproj" />
+    <ProjectReference Include="..\FragBoost.Windows\FragBoost.Windows.csproj" />
+    <ProjectReference Include="..\FragBoost.Cs2\FragBoost.Cs2.csproj" />
+    <ProjectReference Include="..\FragBoost.Telemetry\FragBoost.Telemetry.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FragBoost.Tests" />
+  </ItemGroup>
+  <!-- Atualização opcional: repositório "dono/nome" do GitHub de onde vêm as releases.
+       Vazio = o app diz que a atualização não está configurada. Defina no build:
+       dotnet publish -p:FragBoostUpdateRepository=dono/nome -->
+  <ItemGroup>
+    <AssemblyMetadata Include="FragBoostUpdateRepository" Value="$(FragBoostUpdateRepository)" />
+  </ItemGroup>
+
+</Project>

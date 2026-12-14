@@ -1,0 +1,64 @@
+<Page x:Class="FragBoost.App.Views.Pages.CleanupPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:vm="clr-namespace:FragBoost.App.ViewModels"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance Type=vm:CleanupViewModel}"
+      Title="Limpeza">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,24">
+            <Grid>
+                <TextBlock Text="Limpeza" Style="{StaticResource PageTitle}" />
+                <ui:ProgressRing IsIndeterminate="True" Width="22" Height="22" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                 Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+            </Grid>
+
+            <TextBlock Style="{StaticResource BodyText}" Margin="0,0,0,12"
+                       Text="Mostra quanto espaço cada grupo ocupa antes de apagar. Tudo vai para a Lixeira, e arquivos mexidos nas últimas 24 horas ficam. Nada do jogo é apagado." />
+
+            <ui:InfoBar Title="Modo Simular ligado" Severity="Informational" IsClosable="False" Margin="0,0,0,12"
+                        Message="Nada será apagado: a limpeza só mostra o que seria enviado para a Lixeira."
+                        IsOpen="{Binding SimulateMode}" />
+
+            <ItemsControl ItemsSource="{Binding Targets}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:CleanupTargetViewModel}">
+                        <ui:Card Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Top" Margin="0,0,8,0"
+                                          AutomationProperties.Name="{Binding Name}" />
+                                <StackPanel Grid.Column="1" Margin="0,0,16,0">
+                                    <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource BodyText}" />
+                                    <TextBlock Text="{Binding Warning}" Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                               Visibility="{Binding Warning, Converter={StaticResource NotEmptyToVisibility}}" />
+                                    <TextBlock Text="{Binding Result}" Margin="0,4,0,0" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                               Visibility="{Binding Result, Converter={StaticResource NotEmptyToVisibility}}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{Binding SizeText}" VerticalAlignment="Center" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                            </Grid>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="{Binding Summary}" Style="{StaticResource BodyText}" Margin="0,4,0,8" />
+            <StackPanel Orientation="Horizontal">
+                <ui:Button Content="Limpar escolhidos" Appearance="Primary" Command="{Binding CleanCommand}" Margin="0,0,8,0" />
+                <ui:Button Content="Calcular de novo" Command="{Binding ScanCommand}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

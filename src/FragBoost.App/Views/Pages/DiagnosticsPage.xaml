@@ -1,0 +1,110 @@
+<Page x:Class="FragBoost.App.Views.Pages.DiagnosticsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:vm="clr-namespace:FragBoost.App.ViewModels"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance Type=vm:DiagnosticsViewModel}"
+      Title="Diagnóstico">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,24">
+            <TextBlock Text="Diagnóstico" Style="{StaticResource PageTitle}" />
+
+            <!-- Nota + análise -->
+            <ui:Card Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,24,0" MinWidth="110"
+                                Visibility="{Binding HasReport, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="Nota do PC" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock FontSize="44" FontWeight="Bold" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}">
+                            <Run Text="{Binding Score, Mode=OneWay}" /><Run Text="/100" FontSize="18" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Summary}" FontSize="15" Style="{StaticResource BodyText}"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="A análise só lê informações do PC. Nada é alterado até você clicar em &quot;Corrigir&quot;."
+                                   Margin="0,4,0,0" FontSize="12" Style="{StaticResource BodyText}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:ProgressRing IsIndeterminate="True" Width="28" Height="28" Margin="0,0,12,0"
+                                         Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}" />
+                        <ui:Button Content="Analisar" Appearance="Primary" Padding="24,8"
+                                   Command="{Binding AnalyzeCommand}" IsEnabled="{Binding CanAnalyze}">
+                            <ui:Button.Icon><ui:SymbolIcon Symbol="Stethoscope24" /></ui:Button.Icon>
+                        </ui:Button>
+                    </StackPanel>
+                </Grid>
+            </ui:Card>
+
+            <ui:InfoBar Title="Resultado" Message="{Binding FixMessage}" IsClosable="True" Severity="Informational"
+                        IsOpen="{Binding FixMessage, Converter={StaticResource NotEmptyToBool}, Mode=OneWay}" Margin="0,0,0,8" />
+            <ui:InfoBar Title="Algumas partes não foram lidas" Message="{Binding Errors}" IsClosable="False" Severity="Warning"
+                        IsOpen="{Binding Errors, Converter={StaticResource NotEmptyToBool}, Mode=OneWay}" Margin="0,0,0,8" />
+
+            <!-- Problemas -->
+            <TextBlock Text="Problemas encontrados" Style="{StaticResource SectionTitle}"
+                       Visibility="{Binding HasReport, Converter={StaticResource BoolToVisibility}}" />
+            <ItemsControl ItemsSource="{Binding Issues}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:IssueViewModel}">
+                        <ui:Card Margin="0,0,0,6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <ui:Badge Appearance="{Binding SeverityAppearance}" Content="{Binding SeverityText}" Margin="0,0,8,0" />
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Explanation}" Style="{StaticResource BodyText}" />
+                                    <TextBlock Text="{Binding Message}" Margin="0,4,0,0" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                               Visibility="{Binding Message, Converter={StaticResource NotEmptyToVisibility}}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <ui:Button Content="Corrigir" Appearance="Primary" MinWidth="110"
+                                               Command="{Binding DataContext.FixCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                               CommandParameter="{Binding}"
+                                               Visibility="{Binding HasFix, Converter={StaticResource BoolToVisibility}}" />
+                                    <ui:Button Content="{Binding LinkText}" MinWidth="110"
+                                               Command="{Binding DataContext.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                               CommandParameter="{Binding}"
+                                               Visibility="{Binding HasLink, Converter={StaticResource BoolToVisibility}}" />
+                                </StackPanel>
+                            </Grid>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Dados do PC -->
+            <TextBlock Text="Seu PC" Style="{StaticResource SectionTitle}"
+                       Visibility="{Binding HasReport, Converter={StaticResource BoolToVisibility}}" />
+            <ItemsControl ItemsSource="{Binding Facts}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:FactLine}">
+                        <Grid Margin="0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="230" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding Label}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

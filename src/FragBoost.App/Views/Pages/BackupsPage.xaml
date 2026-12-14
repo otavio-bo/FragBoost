@@ -1,0 +1,77 @@
+<Page x:Class="FragBoost.App.Views.Pages.BackupsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:vm="clr-namespace:FragBoost.App.ViewModels"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance Type=vm:BackupsViewModel}"
+      Title="Backups">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,24">
+            <TextBlock Text="Backups" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource BodyText}" Margin="0,0,0,12"
+                       Text="Antes de cada mudança, o FragBoost guarda o valor original. Aqui você desfaz um ajuste ou todos de uma vez." />
+
+            <ui:InfoBar Title="Ponto de restauração do Windows" Message="{Binding RestorePointText}" Severity="Informational" IsClosable="False"
+                        IsOpen="{Binding RestorePointText, Converter={StaticResource NotEmptyToBool}, Mode=OneWay}" Margin="0,0,0,8" />
+            <ui:InfoBar Title="Resultado" Message="{Binding Message}" Severity="Informational" IsClosable="True"
+                        IsOpen="{Binding Message, Converter={StaticResource NotEmptyToBool}, Mode=OneWay}" Margin="0,0,0,8" />
+
+            <Grid>
+                <TextBlock Text="Mudanças ativas" Style="{StaticResource SectionTitle}" />
+                <ui:Button Content="Desfazer tudo" Appearance="Danger" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                           Command="{Binding UndoAllCommand}" IsEnabled="{Binding HasActiveChanges}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="ArrowUndo24" /></ui:Button.Icon>
+                </ui:Button>
+            </Grid>
+
+            <TextBlock Text="Nenhuma mudança ativa. Tudo está como antes do FragBoost." Style="{StaticResource BodyText}"
+                       Visibility="{Binding HasActiveChanges, Converter={StaticResource InverseBoolToVisibility}}" Margin="0,4,0,0" />
+            <ItemsControl ItemsSource="{Binding ActiveChanges}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:ActiveChangeItem}">
+                        <ui:CardControl Margin="0,0,0,4">
+                            <ui:CardControl.Header>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                    <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                                        <Run Text="Aplicado em " /><Run Text="{Binding AppliedAt, Mode=OneWay}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </ui:CardControl.Header>
+                            <ui:Button Content="Desfazer este"
+                                       Command="{Binding DataContext.UndoOneCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                       CommandParameter="{Binding}" />
+                        </ui:CardControl>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="Histórico" Style="{StaticResource SectionTitle}" />
+            <TextBlock Text="Nenhuma ação registrada ainda." Style="{StaticResource BodyText}"
+                       Visibility="{Binding HasHistory, Converter={StaticResource InverseBoolToVisibility}}" />
+            <ItemsControl ItemsSource="{Binding History}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:HistoryItem}">
+                        <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" Padding="0,8">
+                            <StackPanel>
+                                <TextBlock Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+                                    <Run Text="{Binding When, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <Run Text="  ·  " />
+                                    <Run Text="{Binding Action, Mode=OneWay}" FontWeight="SemiBold" />
+                                    <Run Text=": " />
+                                    <Run Text="{Binding Name, Mode=OneWay}" />
+                                    <Run Text="  ·  " />
+                                    <Run Text="{Binding Result, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                </TextBlock>
+                                <TextBlock Text="{Binding Details}" FontSize="12" Style="{StaticResource BodyText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
